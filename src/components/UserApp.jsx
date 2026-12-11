@@ -5,6 +5,7 @@ import {
   buildStorageName,
   filesForFingerprint,
   formatBytes,
+  formatNumber,
   shortFingerprint,
 } from '../lib/files'
 import Dropzone from './Dropzone'
@@ -85,14 +86,14 @@ export default function UserApp({
         })
 
         updateUpload(upload.id, { status: 'success', progress: 100 })
-        setAnnouncement(`${upload.name} uploaded.`)
+        setAnnouncement(`${upload.name} بارگذاری شد.`)
         window.setTimeout(() => dismissUpload(upload.id), 5000)
       } catch (error) {
         updateUpload(upload.id, {
           status: 'error',
           error: describeError(error),
         })
-        setAnnouncement(`${upload.name} failed to upload.`)
+        setAnnouncement(`بارگذاری ${upload.name} ناموفق بود.`)
       }
     }
 
@@ -107,23 +108,24 @@ export default function UserApp({
     <main className="page shell user-page">
       <header className="page-header">
         <div className="page-heading">
-          <p className="eyebrow">Your documents</p>
-          <h1>Your files.</h1>
+          <p className="eyebrow">اسناد شما</p>
+          <h1>فایل‌های شما.</h1>
           <p className="lede">
-            Upload any document. Everything here is linked to this browser.
+            هر سندی را بارگذاری کنید. همه‌چیز اینجا به همین مرورگر گره خورده
+            است.
           </p>
         </div>
 
         <div className="profile-summary">
-          <span className="meta-label">Profile</span>
-          <span className="meta-name">{name}</span>
+          <span className="meta-label">پروفایل</span>
+          <span className="meta-name" dir="auto">{name}</span>
           <span className="meta-key" title={fingerprint}>
-            ID {shortFingerprint(fingerprint, 10)}
+            شناسهٔ {shortFingerprint(fingerprint, 10)}
           </span>
         </div>
       </header>
 
-      <section className="upload-section" aria-label="Upload files">
+      <section className="upload-section" aria-label="بارگذاری فایل‌ها">
         <Dropzone onFiles={handleFiles} />
         <UploadQueue
           uploads={uploads}
@@ -135,8 +137,8 @@ export default function UserApp({
       <section className="files-section" aria-labelledby="your-files-title">
         <div className="section-heading">
           <div className="section-title">
-            <h2 id="your-files-title">Files</h2>
-            <span className="count">{files.length}</span>
+            <h2 id="your-files-title">فایل‌ها</h2>
+            <span className="count">{formatNumber(files.length)}</span>
           </div>
 
           <div className="section-tools">
@@ -150,7 +152,7 @@ export default function UserApp({
               disabled={filesStatus === 'loading'}
             >
               <RefreshIcon size={14} />
-              {filesStatus === 'loading' ? 'Refreshing' : 'Refresh'}
+              {filesStatus === 'loading' ? 'در حال به‌روزرسانی' : 'به‌روزرسانی'}
             </button>
           </div>
         </div>
@@ -164,8 +166,8 @@ export default function UserApp({
         ) : filesStatus === 'error' && rawFiles.length === 0 ? null : (
           <FileList
             files={files}
-            emptyTitle="No files yet."
-            emptyText="Upload a document above and it will appear here."
+            emptyTitle="هنوز فایلی نیست."
+            emptyText="یک سند در بالا بارگذاری کنید تا اینجا نمایش داده شود."
           />
         )}
       </section>

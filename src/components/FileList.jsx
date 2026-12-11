@@ -5,7 +5,7 @@ import { DownloadIcon, FileMarkIcon } from './Icons'
 
 function FileSkeleton() {
   return (
-    <div className="file-skeleton" role="status" aria-label="Loading files">
+    <div className="file-skeleton" role="status" aria-label="در حال بارگذاری فایل‌ها">
       {[0, 1, 2].map((row) => (
         <div className="skeleton-row" key={row}>
           <span className="skeleton-glyph" />
@@ -21,8 +21,8 @@ function FileSkeleton() {
 export default function FileList({
   files,
   loading = false,
-  emptyTitle = 'No files yet.',
-  emptyText = 'Upload a document and it will appear here.',
+  emptyTitle = 'هنوز فایلی نیست.',
+  emptyText = 'یک سند بارگذاری کنید تا اینجا نمایش داده شود.',
 }) {
   const [downloadingId, setDownloadingId] = useState(null)
   const [downloadError, setDownloadError] = useState('')
@@ -54,14 +54,14 @@ export default function FileList({
     try {
       const response = await fetch(url)
 
-      if (!response.ok) throw new Error('Download request failed.')
+      if (!response.ok) throw new Error('درخواست دانلود ناموفق بود.')
 
       const blob = await response.blob()
       const objectUrl = URL.createObjectURL(blob)
       const anchor = document.createElement('a')
 
       anchor.href = objectUrl
-      anchor.download = file.originalName || file.file.name || 'download'
+      anchor.download = file.originalName || file.file.name || 'فایل'
       document.body.appendChild(anchor)
       anchor.click()
       anchor.remove()
@@ -76,7 +76,7 @@ export default function FileList({
       anchor.click()
       anchor.remove()
       setDownloadError(
-        'The browser could not prepare the file, so it opened the direct download instead.',
+        'مرورگر نتوانست فایل را آماده کند؛ به‌جای آن، دانلود مستقیم باز شد.',
       )
     } finally {
       setDownloadingId(null)
@@ -94,15 +94,15 @@ export default function FileList({
       <table className="file-table">
         <thead>
           <tr>
-            <th scope="col">Name</th>
+            <th scope="col">نام</th>
             <th scope="col" className="col-size">
-              Size
+              حجم
             </th>
             <th scope="col" className="col-date">
-              Added
+              تاریخ
             </th>
             <th scope="col" className="col-action">
-              <span className="visually-hidden">Download</span>
+              <span className="visually-hidden">دانلود</span>
             </th>
           </tr>
         </thead>
@@ -118,7 +118,7 @@ export default function FileList({
                       {file.extension}
                     </span>
                     <div className="file-name-body">
-                      <span className="file-name" title={file.originalName}>
+                      <span className="file-name" title={file.originalName} dir="auto">
                         {file.originalName}
                       </span>
                       <span className="file-meta-mobile">
@@ -135,9 +135,9 @@ export default function FileList({
                     type="button"
                     onClick={() => handleDownload(file)}
                     disabled={Boolean(downloadingId)}
-                    aria-label={`Download ${file.originalName}`}
+                    aria-label={`دانلود ${file.originalName}`}
                     aria-busy={isDownloading}
-                    title="Download"
+                    title="دانلود"
                   >
                     {isDownloading ? (
                       <span className="button-spinner" aria-hidden="true" />

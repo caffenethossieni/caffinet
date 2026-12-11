@@ -8,7 +8,7 @@ export default function Header({
   onNavigate,
   onAdminSignOut,
 }) {
-  const isAdminView = view === 'admin'
+  const isAdminView = view === 'admin' || view === 'admin-qr'
 
   return (
     <header className="site-header">
@@ -17,12 +17,12 @@ export default function Header({
           className="brand"
           type="button"
           onClick={() => onNavigate('user')}
-          aria-label="Fileroom home"
+          aria-label="خانهٔ فیلم‌روم"
         >
           <span className="brand-mark">
             <FileMarkIcon size={21} />
           </span>
-          <span className="brand-name">Fileroom</span>
+          <span className="brand-name">فیلم‌روم</span>
         </button>
 
         <div className="header-actions">
@@ -30,22 +30,49 @@ export default function Header({
             <>
               <span className="admin-badge">
                 <span className="status-dot" />
-                Admin
+                مدیر
               </span>
-              <button
-                className="text-link"
-                type="button"
-                onClick={() => onNavigate('user')}
-              >
-                Uploads
-              </button>
+
+              {adminUnlocked ? (
+                <nav className="admin-nav" aria-label="بخش‌های مدیریت">
+                  <button
+                    className={`admin-nav-link ${
+                      view === 'admin' ? 'is-active' : ''
+                    }`}
+                    type="button"
+                    aria-current={view === 'admin' ? 'page' : undefined}
+                    onClick={() => onNavigate('admin')}
+                  >
+                    فایل‌ها
+                  </button>
+                  <button
+                    className={`admin-nav-link ${
+                      view === 'admin-qr' ? 'is-active' : ''
+                    }`}
+                    type="button"
+                    aria-current={view === 'admin-qr' ? 'page' : undefined}
+                    onClick={() => onNavigate('admin-qr')}
+                  >
+                    استودیو QR
+                  </button>
+                </nav>
+              ) : (
+                <button
+                  className="text-link"
+                  type="button"
+                  onClick={() => onNavigate('user')}
+                >
+                  صفحهٔ بارگذاری
+                </button>
+              )}
+
               {adminUnlocked ? (
                 <button
                   className="text-link"
                   type="button"
                   onClick={onAdminSignOut}
                 >
-                  Sign out
+                  خروج
                 </button>
               ) : null}
             </>

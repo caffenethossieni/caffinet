@@ -18,7 +18,7 @@ export default function AdminLogin({ configured, onLogin, onBack }) {
       const result = await onLogin({ username: username.trim(), password })
       if (result) setError(result)
     } catch (loginError) {
-      setError(loginError?.message || 'Sign-in failed. Please try again.')
+      setError(loginError?.message || 'ورود ناموفق بود. دوباره تلاش کنید.')
     } finally {
       setBusy(false)
     }
@@ -27,17 +27,17 @@ export default function AdminLogin({ configured, onLogin, onBack }) {
   return (
     <main className="auth-main">
       <div className="auth-panel">
-        <p className="eyebrow">Admin access</p>
-        <h1>Sign in to the console.</h1>
+        <p className="eyebrow">دسترسی مدیریت</p>
+        <h1>به کنسول وارد شوید.</h1>
         <p className="auth-lede">
-          View every profile and the documents they have uploaded.
+          همهٔ پروفایل‌ها و اسنادی را که بارگذاری کرده‌اند ببینید.
         </p>
 
         {!configured ? (
           <p className="notice notice-error" role="alert">
-            Admin access is not configured. Set the VITE_APPWRITE_* variables
-            plus VITE_ADMIN_USERNAME (or VITE_ADMIN_EMAIL) before building the
-            site.
+            دسترسی مدیریت پیکربندی نشده است. پیش از ساخت سایت، متغیرهای
+            VITE_APPWRITE_* و VITE_ADMIN_USERNAME (یا VITE_ADMIN_EMAIL) را تنظیم
+            کنید.
           </p>
         ) : null}
 
@@ -48,10 +48,11 @@ export default function AdminLogin({ configured, onLogin, onBack }) {
           aria-busy={busy}
         >
           <label className="field">
-            <span className="field-label">Username</span>
+            <span className="field-label">نام کاربری</span>
             <input
               className="text-input"
               type="text"
+              dir="ltr"
               value={username}
               onChange={(event) => {
                 setUsername(event.target.value)
@@ -66,10 +67,11 @@ export default function AdminLogin({ configured, onLogin, onBack }) {
           </label>
 
           <label className="field">
-            <span className="field-label">Password</span>
+            <span className="field-label">رمز عبور</span>
             <input
               className="text-input"
               type="password"
+              dir="ltr"
               value={password}
               onChange={(event) => {
                 setPassword(event.target.value)
@@ -91,14 +93,14 @@ export default function AdminLogin({ configured, onLogin, onBack }) {
             type="submit"
             disabled={!configured || busy}
           >
-            {busy ? 'Signing in…' : 'Enter console'}
-            <ArrowRightIcon size={16} />
+            {busy ? 'در حال ورود…' : 'ورود به کنسول'}
+            <ArrowRightIcon size={16} className="icon-directional" />
           </button>
         </form>
 
         <button className="back-link auth-back" type="button" onClick={onBack}>
-          <ArrowLeftIcon size={15} />
-          Return to uploads
+          <ArrowLeftIcon size={15} className="icon-directional" />
+          بازگشت به بارگذاری
         </button>
       </div>
     </main>

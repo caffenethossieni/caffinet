@@ -2,10 +2,10 @@ import { formatBytes } from '../lib/files'
 import { AlertIcon, CheckIcon, CloseIcon, FileMarkIcon } from './Icons'
 
 function statusLabel(upload) {
-  if (upload.status === 'queued') return 'Waiting'
-  if (upload.status === 'uploading') return `${Math.round(upload.progress || 0)}%`
-  if (upload.status === 'success') return 'Uploaded'
-  return 'Failed'
+  if (upload.status === 'queued') return 'در انتظار'
+  if (upload.status === 'uploading') return `${Math.round(upload.progress || 0)}٪`
+  if (upload.status === 'success') return 'بارگذاری شد'
+  return 'ناموفق'
 }
 
 export default function UploadQueue({ uploads, onDismiss, announcement }) {
@@ -14,7 +14,7 @@ export default function UploadQueue({ uploads, onDismiss, announcement }) {
   return (
     <div className="upload-queue">
       {uploads.length ? (
-        <ul className="upload-list" aria-label="File uploads">
+        <ul className="upload-list" aria-label="بارگذاری فایل‌ها">
           {uploads.map((upload) => {
             const isUploading = upload.status === 'uploading'
             const isSuccess = upload.status === 'success'
@@ -34,7 +34,7 @@ export default function UploadQueue({ uploads, onDismiss, announcement }) {
 
                 <div className="upload-body">
                   <div className="upload-line">
-                    <span className="upload-name" title={upload.name}>
+                    <span className="upload-name" title={upload.name} dir="auto">
                       {upload.name}
                     </span>
                     <span className="upload-size">
@@ -65,7 +65,7 @@ export default function UploadQueue({ uploads, onDismiss, announcement }) {
                     className="icon-button upload-dismiss"
                     type="button"
                     onClick={() => onDismiss(upload.id)}
-                    aria-label={`Dismiss ${upload.name}`}
+                    aria-label={`بستن ${upload.name}`}
                   >
                     <CloseIcon size={13} />
                   </button>

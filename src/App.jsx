@@ -6,6 +6,7 @@ import Footer from './components/Footer'
 import Header from './components/Header'
 import { FileMarkIcon } from './components/Icons'
 import NameGate from './components/NameGate'
+import QrStudio from './components/QrStudio'
 import UserApp from './components/UserApp'
 import {
   refreshAdminSession,
@@ -23,6 +24,14 @@ function getViewFromUrl() {
   const hash = window.location.hash.replace('#', '').toLowerCase()
 
   // The panel intentionally has no link in the public interface.
+  if (
+    /\/(panel|admin)\/qr$/.test(pathname) ||
+    hash === 'panel/qr' ||
+    hash === 'admin/qr'
+  ) {
+    return 'admin-qr'
+  }
+
   return /\/(panel|admin)$/.test(pathname) || hash === 'panel' || hash === 'admin'
     ? 'admin'
     : 'user'
@@ -106,12 +115,14 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    if (view === 'admin') {
-      document.title = 'Admin · Fileroom'
+    if (view === 'admin-qr') {
+      document.title = 'استودیو QR · فیلم‌روم'
+    } else if (view === 'admin') {
+      document.title = 'مدیریت · فیلم‌روم'
     } else if (profileName) {
-      document.title = `${profileName} · Fileroom`
+      document.title = `${profileName} · فیلم‌روم`
     } else {
-      document.title = 'Fileroom'
+      document.title = 'فیلم‌روم'
     }
   }, [view, profileName])
 
@@ -141,7 +152,11 @@ export default function App() {
 
   const shouldLoadFiles =
     Boolean(fingerprint) &&
-    (view === 'admin' ? adminUnlocked === true : Boolean(profileName))
+    (view === 'admin'
+      ? adminUnlocked === true
+      : view === 'admin-qr'
+        ? false
+        : Boolean(profileName))
 
   useEffect(() => {
     if (!shouldLoadFiles) return
@@ -152,11 +167,16 @@ export default function App() {
 
   function navigate(nextView) {
     const { pathname, search } = window.location
-    const userPath = pathname.replace(/\/+(?:panel|admin)\/?$/i, '/') || '/'
+    const userPath =
+      pathname.replace(/\/+(?:panel|admin)(?:\/qr)?\/?$/i, '/') || '/'
+    const panelRoot = userPath.replace(/\/$/, '')
+
     const nextUrl =
       nextView === 'admin'
-        ? `${userPath.replace(/\/$/, '')}/panel`
-        : `${userPath}${search}`
+        ? `${panelRoot}/panel`
+        : nextView === 'admin-qr'
+          ? `${panelRoot}/panel/qr`
+          : `${userPath}${search}`
 
     window.history.pushState({ view: nextView }, '', nextUrl)
     setView(nextView)
@@ -197,17 +217,17 @@ export default function App() {
               <span className="brand-mark">
                 <FileMarkIcon size={21} />
               </span>
-              <span className="brand-name">Fileroom</span>
+              <span className="brand-name">فیلم‌روم</span>
             </span>
           </div>
         </header>
 
         <main className="auth-main">
           <div className="auth-panel">
-            <p className="eyebrow">Configuration</p>
-            <h1>Appwrite is not connected.</h1>
+            <p className="eyebrow">پیکربندی</p>
+            <h1>Appwrite متصل نیست.</h1>
             <p className="auth-lede">
-              Add these environment variables, then rebuild the site.
+              این متغیرهای محیطی را اضافه کنید و سپس سایت را دوباره بسازید.
             </p>
             <ul className="env-list">
               <li>
@@ -232,7 +252,7 @@ export default function App() {
         <span className="brand-mark brand-mark-large">
           <FileMarkIcon size={28} />
         </span>
-        <p className="boot-label">Preparing this browser</p>
+        <p className="boot-label">در حال آماده‌سازی این مرورگر</p>
         <span className="boot-loader" aria-hidden="true" />
       </div>
     )
@@ -247,15 +267,15 @@ export default function App() {
               <span className="brand-mark">
                 <FileMarkIcon size={21} />
               </span>
-              <span className="brand-name">Fileroom</span>
+              <span className="brand-name">فیلم‌روم</span>
             </span>
           </div>
         </header>
 
         <main className="auth-main">
           <div className="auth-panel">
-            <p className="eyebrow">Startup error</p>
-            <h1>This browser could not be opened.</h1>
+            <p className="eyebrow">خطای راه‌اندازی</p>
+            <h1>این مرورگر باز نشد.</h1>
             <ErrorNotice
               message={bootError}
               onRetry={() => window.location.reload()}
@@ -276,19 +296,23 @@ export default function App() {
         onAdminSignOut={handleAdminSignOut}
       />
 
-      {view === 'admin' ? (
+      {view === 'admin' || view === 'admin-qr' ? (
         adminUnlocked === true ? (
-          <AdminApp
-            rawFiles={rawFiles}
-            filesStatus={filesStatus}
-            filesError={filesError}
-            onRefresh={refreshFiles}
-          />
+          view === 'admin-qr' ? (
+            <QrStudio />
+          ) : (
+            <AdminApp
+              rawFiles={rawFiles}
+              filesStatus={filesStatus}
+              filesError={filesError}
+              onRefresh={refreshFiles}
+            />
+          )
         ) : adminUnlocked === null ? (
           <main className="auth-main">
             <div className="auth-panel" role="status" aria-live="polite">
-              <p className="eyebrow">Admin access</p>
-              <h1>Checking your session…</h1>
+              <p className="eyebrow">دسترسی مدیریت</p>
+              <h1>در حال بررسی نشست شما…</h1>
               <span className="boot-loader" aria-hidden="true" />
             </div>
           </main>

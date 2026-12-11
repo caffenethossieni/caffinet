@@ -154,7 +154,7 @@ async function createDevAdminAccount({ email, typedPassword, appwritePassword })
   } catch (error) {
     if (Number(error?.code) === 409) {
       throw authError(
-        'The admin Appwrite account already exists with a different password. Reset it in Appwrite → Auth → Users.',
+        'حساب مدیر Appwrite از پیش با رمز دیگری وجود دارد. آن را در Appwrite / Auth / Users بازنشانی کنید.',
         'user_already_exists',
         409,
       )
@@ -168,7 +168,7 @@ async function createDevAdminAccount({ email, typedPassword, appwritePassword })
 export async function signInAdmin({ username, password }) {
   if (!isAdminConfigured) {
     throw authError(
-      'Admin access is not configured for this deployment.',
+      'دسترسی مدیریت برای این استقرار پیکربندی نشده است.',
       'admin_not_configured',
       400,
     )
@@ -179,7 +179,7 @@ export async function signInAdmin({ username, password }) {
 
   if (!email || !typedPassword) {
     throw authError(
-      'That username or password is not correct.',
+      'نام کاربری یا رمز عبور درست نیست.',
       'user_invalid_credentials',
       401,
     )
@@ -211,7 +211,7 @@ export async function signInAdmin({ username, password }) {
   if (!(await isAuthorizedAdmin(user))) {
     await clearSession()
     throw authError(
-      'This Appwrite account is not an administrator.',
+      'این حساب Appwrite مدیر نیست.',
       'user_unauthorized',
       403,
     )

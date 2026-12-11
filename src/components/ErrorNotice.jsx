@@ -8,7 +8,7 @@ export default function ErrorNotice({ message, onRetry }) {
       {onRetry ? (
         <button className="notice-action" type="button" onClick={onRetry}>
           <RefreshIcon size={14} />
-          Try again
+          تلاش دوباره
         </button>
       ) : null}
     </div>

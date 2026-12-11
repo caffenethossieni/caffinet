@@ -3,6 +3,7 @@ import {
   fileCountLabel,
   formatBytes,
   formatDate,
+  formatNumber,
   groupFilesByProfile,
 } from '../lib/files'
 import { initialsFor } from '../lib/profile'
@@ -18,7 +19,7 @@ import {
 
 function AdminListSkeleton() {
   return (
-    <div className="profile-skeleton" role="status" aria-label="Loading profiles">
+    <div className="profile-skeleton" role="status" aria-label="در حال بارگذاری پروفایل‌ها">
       {[0, 1, 2].map((row) => (
         <div className="profile-skeleton-row" key={row}>
           <span className="skeleton-avatar" />
@@ -94,8 +95,8 @@ export default function AdminApp({
           type="button"
           onClick={() => setSelectedFingerprint(null)}
         >
-          <ArrowLeftIcon size={15} />
-          All profiles
+          <ArrowLeftIcon size={15} className="icon-directional" />
+          همهٔ پروفایل‌ها
         </button>
 
         <header className="profile-detail-header">
@@ -104,11 +105,11 @@ export default function AdminApp({
               {initialsFor(selectedProfile.name)}
             </span>
             <div>
-              <p className="eyebrow">Profile</p>
-              <h1>{selectedProfile.name}</h1>
+              <p className="eyebrow">پروفایل</p>
+              <h1 dir="auto">{selectedProfile.name}</h1>
               <p className="fingerprint-line">
-                <span>Fingerprint</span>
-                <code>{selectedProfile.fingerprint}</code>
+                <span>اثر انگشت</span>
+                <code dir="ltr">{selectedProfile.fingerprint}</code>
               </p>
             </div>
           </div>
@@ -116,14 +117,14 @@ export default function AdminApp({
           <div className="profile-facts">
             <span>{fileCountLabel(selectedProfile.files.length)}</span>
             <span>{formatBytes(selectedProfile.totalSize)}</span>
-            <span>Last upload {formatDate(selectedProfile.latestAt)}</span>
+            <span>آخرین بارگذاری {formatDate(selectedProfile.latestAt)}</span>
           </div>
         </header>
 
         <section className="files-section" aria-labelledby="profile-files-title">
           <div className="section-heading">
             <div className="section-title">
-              <h2 id="profile-files-title">Documents</h2>
+              <h2 id="profile-files-title">اسناد</h2>
             </div>
             <div className="section-tools">
               <button
@@ -133,7 +134,7 @@ export default function AdminApp({
                 disabled={filesStatus === 'loading'}
               >
                 <RefreshIcon size={14} />
-                {filesStatus === 'loading' ? 'Refreshing' : 'Refresh'}
+                {filesStatus === 'loading' ? 'در حال به‌روزرسانی' : 'به‌روزرسانی'}
               </button>
             </div>
           </div>
@@ -144,8 +145,8 @@ export default function AdminApp({
 
           <FileList
             files={selectedProfile.files}
-            emptyTitle="No files from this profile."
-            emptyText="The uploaded documents will appear here."
+            emptyTitle="فایلی از این پروفایل نیست."
+            emptyText="اسناد بارگذاری‌شده اینجا نمایش داده می‌شوند."
           />
         </section>
       </main>
@@ -156,11 +157,11 @@ export default function AdminApp({
     <main className="page shell admin-page">
       <header className="page-header">
         <div className="page-heading">
-          <p className="eyebrow">Admin console</p>
-          <h1>Uploaded files.</h1>
+          <p className="eyebrow">کنسول مدیریت</p>
+          <h1>فایل‌های بارگذاری‌شده.</h1>
           <p className="lede">
-            Select a profile to review its documents, or download a file
-            directly.
+            یک پروفایل را انتخاب کنید تا اسنادش را ببینید، یا فایلی را مستقیم
+            دانلود کنید.
           </p>
         </div>
       </header>
@@ -168,22 +169,24 @@ export default function AdminApp({
       <div className="toolbar">
         <label className="search-field">
           <SearchIcon size={16} />
-          <span className="visually-hidden">Search profiles</span>
+          <span className="visually-hidden">جستجوی پروفایل‌ها</span>
           <input
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search users by name, fingerprint, or file"
+            placeholder="جستجوی کاربران با نام، اثر انگشت یا فایل"
           />
         </label>
 
         <div className="toolbar-actions">
           <span className="toolbar-count">
             {normalizedQuery
-              ? `${visibleProfiles.length} of ${profiles.length} profiles`
-              : `${profiles.length} ${
-                  profiles.length === 1 ? 'profile' : 'profiles'
-                } · ${fileCountLabel(totalFiles)}`}
+              ? `${formatNumber(visibleProfiles.length)} از ${formatNumber(
+                  profiles.length,
+                )} پروفایل`
+              : `${formatNumber(profiles.length)} پروفایل · ${fileCountLabel(
+                  totalFiles,
+                )}`}
           </span>
           <button
             className="button button-secondary button-compact"
@@ -192,7 +195,7 @@ export default function AdminApp({
             disabled={filesStatus === 'loading'}
           >
             <RefreshIcon size={14} />
-            {filesStatus === 'loading' ? 'Refreshing' : 'Refresh'}
+            {filesStatus === 'loading' ? 'در حال به‌روزرسانی' : 'به‌روزرسانی'}
           </button>
         </div>
       </div>
@@ -206,10 +209,10 @@ export default function AdminApp({
       {!initialLoading && profiles.length > 0 ? (
         <>
           <div className="profile-list-header" aria-hidden="true">
-            <span>Profile</span>
-            <span>Fingerprint</span>
-            <span>Files</span>
-            <span>Last upload</span>
+            <span>پروفایل</span>
+            <span>اثر انگشت</span>
+            <span>فایل‌ها</span>
+            <span>آخرین بارگذاری</span>
             <span />
           </div>
 
@@ -227,7 +230,7 @@ export default function AdminApp({
                         {initialsFor(profile.name)}
                       </span>
                       <span className="profile-identity-text">
-                        <span className="profile-name">{profile.name}</span>
+                        <span className="profile-name" dir="auto">{profile.name}</span>
                         <span className="profile-mobile-meta">
                           {fileCountLabel(profile.files.length)} ·{' '}
                           {formatDate(profile.latestAt)}
@@ -235,7 +238,7 @@ export default function AdminApp({
                       </span>
                     </span>
 
-                    <code className="profile-fingerprint">
+                    <code className="profile-fingerprint" dir="ltr">
                       {profile.fingerprint.slice(0, 12)}…
                     </code>
 
@@ -243,7 +246,7 @@ export default function AdminApp({
                       className="profile-file-count"
                       aria-label={fileCountLabel(profile.files.length)}
                     >
-                      {profile.files.length}
+                      {formatNumber(profile.files.length)}
                     </span>
 
                     <span className="profile-date">
@@ -261,9 +264,9 @@ export default function AdminApp({
                 <SearchIcon size={20} />
               </span>
               <div>
-                <p className="empty-title">No matching profiles.</p>
+                <p className="empty-title">پروفایلی پیدا نشد.</p>
                 <p className="empty-text">
-                  Try a different name, part of a fingerprint, or a file name.
+                  نام دیگری، بخشی از اثر انگشت یا نام یک فایل را امتحان کنید.
                 </p>
               </div>
             </div>
@@ -277,10 +280,10 @@ export default function AdminApp({
             <FileMarkIcon size={22} />
           </span>
           <div>
-            <p className="empty-title">No uploads yet.</p>
+            <p className="empty-title">هنوز بارگذاری‌ای نیست.</p>
             <p className="empty-text">
-              Profiles and their documents will appear here after the first
-              upload.
+              پروفایل‌ها و اسنادشان پس از نخستین بارگذاری اینجا نمایش داده
+              می‌شوند.
             </p>
           </div>
         </div>

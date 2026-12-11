@@ -67,12 +67,12 @@ export default function Dropzone({ onFiles }) {
           <UploadIcon size={21} />
         </span>
         <span className="dropzone-title">
-          {isDragging ? 'Release to upload' : 'Drop files to upload'}
+          {isDragging ? 'برای بارگذاری رها کنید' : 'فایل‌ها را برای بارگذاری رها کنید'}
         </span>
         <span className="dropzone-sub">
-          or click to choose from this device
+          یا برای انتخاب از این دستگاه کلیک کنید
         </span>
-        <span className="dropzone-meta">Any file type · Multiple files</span>
+        <span className="dropzone-meta">هر نوع فایلی · چند فایل</span>
       </button>
     </div>
   )

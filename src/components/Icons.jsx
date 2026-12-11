@@ -117,3 +117,69 @@ export function CloseIcon({ size = 15, className = '' }) {
     </Icon>
   )
 }
+
+export function QrIcon({ size = 18, className = '' }) {
+  return (
+    <Icon size={size} className={className}>
+      <rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1" />
+      <rect x="14" y="3.5" width="6.5" height="6.5" rx="1" />
+      <rect x="3.5" y="14" width="6.5" height="6.5" rx="1" />
+      <path d="M14 14h2.5v2.5H14z" />
+      <path d="M18 18h2.5v2.5H18z" />
+      <path d="M14 20.5h2" />
+      <path d="M20.5 14v2" />
+    </Icon>
+  )
+}
+
+export function CopyIcon({ size = 16, className = '' }) {
+  return (
+    <Icon size={size} className={className}>
+      <rect x="9" y="9" width="11.5" height="11.5" rx="2" />
+      <path d="M15 9V5.5A2 2 0 0 0 13 3.5H5.5a2 2 0 0 0-2 2V13a2 2 0 0 0 2 2H9" />
+    </Icon>
+  )
+}
+
+export function TextIcon({ size = 16, className = '' }) {
+  return (
+    <Icon size={size} className={className}>
+      <path d="M4 6h16" />
+      <path d="M4 11h12" />
+      <path d="M4 16h8" />
+      <path d="M4 20h5" />
+    </Icon>
+  )
+}
+
+export function WifiIcon({ size = 16, className = '' }) {
+  return (
+    <Icon size={size} className={className}>
+      <path d="M3.5 9.5a13 13 0 0 1 17 0" />
+      <path d="M6.5 13a8.5 8.5 0 0 1 11 0" />
+      <path d="M9.5 16.4a4 4 0 0 1 5 0" />
+      <path d="M12 20h.01" />
+    </Icon>
+  )
+}
+
+export function LinkIcon({ size = 16, className = '' }) {
+  return (
+    <Icon size={size} className={className}>
+      <path d="M10.2 13.8a4.25 4.25 0 0 0 6 0l2.1-2.1a4.25 4.25 0 1 0-6-6L11 7" />
+      <path d="M13.8 10.2a4.25 4.25 0 0 0-6 0l-2.1 2.1a4.25 4.25 0 1 0 6 6L13 17" />
+    </Icon>
+  )
+}
+
+export function ContactIcon({ size = 16, className = '' }) {
+  return (
+    <Icon size={size} className={className}>
+      <rect x="3" y="4.5" width="18" height="15" rx="2.5" />
+      <circle cx="9" cy="10.5" r="2.3" />
+      <path d="M5.8 16.2c.6-1.6 1.8-2.4 3.2-2.4s2.6.8 3.2 2.4" />
+      <path d="M15 9.5h3" />
+      <path d="M15 13h3" />
+    </Icon>
+  )
+}

@@ -4,50 +4,50 @@ export function describeAuthError(error) {
   const message = String(error?.message || '')
 
   if (type === 'admin_not_configured') {
-    return 'Admin access is not configured for this deployment.'
+    return 'دسترسی مدیریت برای این استقرار پیکربندی نشده است.'
   }
 
   if (type === 'user_email_not_verified') {
-    return 'Verify the admin email address in Appwrite before signing in.'
+    return 'پیش از ورود، نشانی ایمیل مدیر را در Appwrite تأیید کنید.'
   }
 
   if (type === 'user_signup_disabled') {
-    return 'Email/password sign-ups are disabled in Appwrite. Create the admin account in Appwrite → Auth → Users, or enable the email/password auth method.'
+    return 'ثبت‌نام با ایمیل و رمز عبور در Appwrite غیرفعال است. حساب مدیر را در Appwrite / Auth / Users بسازید یا روش ورود ایمیل و رمز عبور را فعال کنید.'
   }
 
   if (type === 'general_unauthorized_scope' || code === 404) {
-    return 'Appwrite rejected this request. Check the project ID, the email/password auth method, and the Web platform hostname in Appwrite.'
+    return 'Appwrite این درخواست را رد کرد. شناسه پروژه، روش ورود ایمیل و رمز عبور و دامنهٔ میزبان پلتفرم وب را در Appwrite بررسی کنید.'
   }
 
   if (type === 'user_unauthorized' || code === 403) {
-    return 'This Appwrite account is not allowed to open the admin console.'
+    return 'این حساب Appwrite اجازهٔ ورود به کنسول مدیریت را ندارد.'
   }
 
   if (type === 'user_already_exists' || code === 409) {
-    return 'The admin Appwrite account already exists with a different password. Reset it in Appwrite → Auth → Users.'
+    return 'حساب مدیر Appwrite از پیش با رمز دیگری وجود دارد. آن را در Appwrite / Auth / Users بازنشانی کنید.'
   }
 
   if (type === 'user_invalid_credentials' || code === 401) {
-    return 'That username or password is not correct.'
+    return 'نام کاربری یا رمز عبور درست نیست.'
   }
 
   if (type === 'user_password_reset_required') {
-    return 'This Appwrite account must reset its password before signing in.'
+    return 'این حساب Appwrite باید پیش از ورود، رمز عبورش را بازنشانی کند.'
   }
 
   if (type.includes('password')) {
-    return 'Appwrite rejected this password. Use at least 8 characters that are not a common password.'
+    return 'Appwrite این رمز را نپذیرفت. دست‌کم ۸ نویسه به کار ببرید و از رمزهای رایج پرهیز کنید.'
   }
 
   if (code === 429 || type === 'general_rate_limit_exceeded') {
-    return 'Too many sign-in attempts. Wait a moment and try again.'
+    return 'تلاش‌های ورود بیش از حد بود. کمی صبر کنید و دوباره امتحان کنید.'
   }
 
   if (/failed to fetch|networkerror|load failed|network request failed/i.test(message)) {
-    return 'Appwrite could not be reached. Check your internet connection and endpoint.'
+    return 'دسترسی به Appwrite ممکن نشد. اتصال اینترنت و نقطهٔ پایانی را بررسی کنید.'
   }
 
-  return message || 'Sign-in failed. Please try again.'
+  return message || 'ورود ناموفق بود. دوباره تلاش کنید.'
 }
 
 export function describeError(error) {
@@ -55,24 +55,24 @@ export function describeError(error) {
   const message = String(error?.message || '')
 
   if (code === 401 || code === 403) {
-    return 'Appwrite denied this request. Check the bucket’s read and create permissions.'
+    return 'Appwrite این درخواست را رد کرد. مجوزهای خواندن و ساخت را برای باکت بررسی کنید.'
   }
 
   if (code === 404) {
-    return 'The storage bucket could not be found. Check the bucket ID in your environment variables.'
+    return 'باکت ذخیره‌سازی پیدا نشد. شناسهٔ باکت را در متغیرهای محیطی بررسی کنید.'
   }
 
   if (code === 413) {
-    return 'This file is larger than the bucket’s maximum file size.'
+    return 'این فایل از حداکثر حجم مجاز باکت بزرگ‌تر است.'
   }
 
   if (code === 507) {
-    return 'The Appwrite storage limit has been reached.'
+    return 'سقف فضای ذخیره‌سازی Appwrite پر شده است.'
   }
 
   if (/failed to fetch|networkerror|load failed|network request failed/i.test(message)) {
-    return 'Appwrite could not be reached. Check your internet connection and endpoint.'
+    return 'دسترسی به Appwrite ممکن نشد. اتصال اینترنت و نقطهٔ پایانی را بررسی کنید.'
   }
 
-  return message || 'Something went wrong. Please try again.'
+  return message || 'مشکلی پیش آمد. دوباره تلاش کنید.'
 }

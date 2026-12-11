@@ -25,7 +25,7 @@ const PAGE_SIZE = 100
 
 function assertConfigured() {
   if (!isAppwriteConfigured) {
-    throw new Error('Appwrite is not configured.')
+    throw new Error('Appwrite پیکربندی نشده است.')
   }
 }
 

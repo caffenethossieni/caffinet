@@ -63,14 +63,14 @@ export function extensionFor(fileName) {
 
 export function parseBucketFile(file) {
   const match = String(file.name || '').match(STORAGE_NAME_PATTERN)
-  const originalName = (match?.[3] || file.name || 'Untitled file').trim()
+  const originalName = (match?.[3] || file.name || 'فایل بی‌نام').trim()
   const ownerName = match ? safeDecode(match[1]).trim() : ''
 
   return {
     file,
     fingerprint: match?.[2] || 'unknown',
-    ownerName: ownerName || 'Unnamed profile',
-    originalName: originalName || 'Untitled file',
+    ownerName: ownerName || 'پروفایل بی‌نام',
+    originalName: originalName || 'فایل بی‌نام',
     extension: extensionFor(originalName),
     createdAt: file.$createdAt,
     size: file.sizeOriginal ?? 0,
@@ -128,15 +128,21 @@ export function groupFilesByProfile(rawFiles) {
   )
 }
 
-const byteFormatter = new Intl.NumberFormat(undefined, {
+const numberFormatter = new Intl.NumberFormat('fa-IR')
+
+export function formatNumber(value) {
+  return numberFormatter.format(Number(value) || 0)
+}
+
+const byteFormatter = new Intl.NumberFormat('fa-IR', {
   maximumFractionDigits: 1,
 })
 
 export function formatBytes(bytes) {
   const value = Number(bytes) || 0
-  if (value <= 0) return '0 B'
+  if (value <= 0) return '۰ بایت'
 
-  const units = ['B', 'KB', 'MB', 'GB', 'TB']
+  const units = ['بایت', 'کیلوبایت', 'مگابایت', 'گیگابایت', 'ترابایت']
   const unitIndex = Math.min(
     Math.floor(Math.log(value) / Math.log(1024)),
     units.length - 1,
@@ -144,7 +150,7 @@ export function formatBytes(bytes) {
   const amount = value / 1024 ** unitIndex
   const digits = unitIndex === 0 || amount >= 10 ? 0 : 1
 
-  return `${new Intl.NumberFormat(undefined, {
+  return `${new Intl.NumberFormat('fa-IR', {
     maximumFractionDigits: digits,
   }).format(amount)} ${units[unitIndex]}`
 }
@@ -153,7 +159,7 @@ export function formatFileSize(bytes) {
   return `${byteFormatter.format(Number(bytes) || 0)}`
 }
 
-const dateFormatter = new Intl.DateTimeFormat(undefined, {
+const dateFormatter = new Intl.DateTimeFormat('fa-IR', {
   day: 'numeric',
   month: 'short',
   year: 'numeric',
@@ -170,5 +176,5 @@ export function shortFingerprint(fingerprint, length = 8) {
 }
 
 export function fileCountLabel(count) {
-  return `${count} ${count === 1 ? 'file' : 'files'}`
+  return `${formatNumber(count)} فایل`
 }
